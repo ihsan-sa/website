@@ -23,7 +23,7 @@ All my systems rely on deterministic tools to assist with generation and evals, 
 **V2:** I turned the pipeline into a claude code skill comprising specific instructions and protocols, agent definitions for each step, and some deterministic tools. Goal here was to have soft orchestration to maintain design intent, a hard middle layer with defined steps and deterministic gates to enforce engineering method, and soft judgement "leafs" for task based judgement (e.g. routing a certain net). Here, determinism is enforced by the pipeline itself and gates between each step in the design process (e.g. schem -> placement).  
 **Problem:** enforcing instructions and strict protocols/steps and sequential order restricted the model's "creativity".
 
-**V3  (CURRENT) - [PCB Flow](https://github.com/Hive-RSI-Lab/hive-pcb-flow): Runs on The Hive *- Soft judgement over deterministic tools***  
+**V3  (CURRENT) - [PCB Flow](https://github.com/Hive-RSI-Lab/hive-pcb-flow): Runs on The Hive** *- Soft judgement over deterministic tools*  
 [**hivelab.ca**](http://hivelab.ca)
 
 ## The Hive pillars
