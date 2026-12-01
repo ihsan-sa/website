@@ -12,7 +12,8 @@ import portfolio from './portfolio.generated.json';
 //
 // A draft is never listed or served at /writing: it renders only under the
 // preview path, as <preview>/writing and <preview>/writing/<slug>, and asks not
-// to be indexed there. Structure only: every class is `wr-*` and Writing.css
+// to be indexed there. An unlisted draft (unlisted: true) also renders at
+// /writing/<slug>, noindex, with no index entry and no Previous/Next. Structure only: every class is `wr-*` and Writing.css
 // holds all of its look, so the design can be swapped without touching this file.
 
 const NEW_TAB = { target: '_blank', rel: 'noopener noreferrer' };
@@ -174,7 +175,7 @@ function Meta({ essay }) {
       <time dateTime={essay.date}>{essay.dateLabel}</time>
       <span className="wr-meta__sep"> · </span>
       {essay.readingMinutes} min read
-      {essay.draft && <span className="wr-meta__draft"> · Draft</span>}
+      {essay.draft && <span className="wr-meta__draft"> · {essay.unlisted ? 'Unlisted' : 'Draft'}</span>}
     </p>
   );
 }
@@ -407,6 +408,10 @@ export default function Writing({ route, previewPath, essays = allEssays }) {
   const shown = preview ? essays : essays.filter((e) => !e.draft);
   if (!slug) return <Index essays={shown} base={base} preview={preview} />;
   const i = shown.findIndex((e) => e.slug === slug);
-  if (i < 0) return <NotFound base={base} />;
+  if (i < 0) {
+    // An unlisted draft: served to whoever has the link, alone, with no Previous or Next.
+    const unlisted = !preview && essays.find((e) => e.unlisted && e.slug === slug);
+    return unlisted ? <Essay essay={unlisted} base={base} preview={false} /> : <NotFound base={base} />;
+  }
   return <Essay essay={shown[i]} newer={shown[i - 1]} older={shown[i + 1]} base={base} preview={preview} />;
 }

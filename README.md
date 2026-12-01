@@ -45,7 +45,9 @@ becomes the reading block. The header of
 [`scripts/writing.js`](scripts/writing.js) has the full format.
 
 An essay with `draft: true` is kept off `/writing`. You can read it only at the preview path,
-under `<preview>/writing/<slug>`. To publish an essay, delete its draft line and update the
+under `<preview>/writing/<slug>`. A draft that also says `unlisted: true`, with the owner's
+`approved_by` and `approved_at`, is served at `/writing/<slug>` too: public to whoever has
+the link, but listed nowhere and noindex. Give it a long random slug. To publish an essay, delete its draft line and update the
 last test in `src/writing/Writing.test.js`, which is there so nothing goes out by accident.
 The look lives in `src/writing/Writing.css` alone.
 
