@@ -18,6 +18,9 @@
 //   library (PPP-NNNN), revision (its letter) and pdf (that revision in the library), with
 //   approved_by and approved_at (YYYY-MM-DD), the owner's OK. An essay without draft: true is
 //   published, so it must carry all five; without them it is a problem, which fails the build.
+//   unlisted: true on a draft serves it, with the owner's OK (approved_by, approved_at), at
+//   /writing/<slug> as well: public to whoever has the link, but listed nowhere, linked from
+//   no other essay, and noindex. Give it a long random slug so nobody guesses it.
 // The body is markdown: ## and ### headings, paragraphs, *em*, **strong**, `code`, [links](url),
 // - and 1. lists, ``` fenced code, one > pull quote, footnotes ([^id] with `[^id]: text` lines),
 // <mark class="wr-added">…</mark> around an added passage (inside one block; see SHOW_ADDED),
@@ -145,6 +148,14 @@ function parseEssay(source, slug, assets = () => ({ exists: true })) {
   if (meta.draft !== true) {
     for (const key of ['library', 'revision', 'pdf', 'approved_by', 'approved_at']) {
       if (!meta[key]) problems.push(`a published essay has no ${key}`);
+    }
+    if (meta.approved_at && !/^\d{4}-\d{2}-\d{2}$/.test(meta.approved_at)) problems.push(`approved_at "${meta.approved_at}" is not YYYY-MM-DD`);
+  }
+  // An unlisted essay is public to whoever has its link, so it too needs the owner's OK.
+  if (meta.unlisted === true) {
+    if (meta.draft !== true) problems.push('unlisted is for a draft: a published essay is listed');
+    for (const key of ['approved_by', 'approved_at']) {
+      if (!meta[key]) problems.push(`an unlisted essay has no ${key}`);
     }
     if (meta.approved_at && !/^\d{4}-\d{2}-\d{2}$/.test(meta.approved_at)) problems.push(`approved_at "${meta.approved_at}" is not YYYY-MM-DD`);
   }
@@ -295,6 +306,7 @@ function parseEssay(source, slug, assets = () => ({ exists: true })) {
     blurb: meta.blurb || meta.summary || '',
     standfirst: meta.standfirst || '',
     draft: meta.draft === true,
+    unlisted: meta.unlisted === true,
     readingMinutes: Math.max(1, Math.round(words / WORDS_PER_MINUTE)),
     blocks,
     footnotes,
@@ -361,7 +373,7 @@ function loadEssays(dir = CONTENT, assets = diskAssets) {
       continue;
     }
     const { essay, problems } = parseEssay(fs.readFileSync(path.join(dir, f), 'utf8'), slug, assets);
-    problems.forEach((p) => (essay.draft ? console.warn(`writing: ${f} (draft): ${p}`) : errors.push(`${f}: ${p}`)));
+    problems.forEach((p) => (essay.draft && !essay.unlisted ? console.warn(`writing: ${f} (draft): ${p}`) : errors.push(`${f}: ${p}`)));
     essays.push(essay);
   }
   if (errors.length) throw new Error(`writing:\n  ${errors.join('\n  ')}`);

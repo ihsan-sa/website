@@ -529,7 +529,9 @@ function App({ essays = allEssays }) {
   const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
   const live = essays.filter((e) => !e.draft);
   const writing = matchWriting(pathname, PREVIEW_PATH);
-  if (writing && (writing.preview || live.length > 0)) {
+  // An unlisted essay answers at its own /writing/<slug> even while nothing is published.
+  const unlisted = writing && writing.slug && essays.some((e) => e.unlisted && e.slug === writing.slug);
+  if (writing && (writing.preview || live.length > 0 || unlisted)) {
     return <Writing route={writing} previewPath={PREVIEW_PATH} essays={essays} />;
   }
   if (pathname === PORTFOLIO_PREVIEW_PATH) return <Portfolio />;

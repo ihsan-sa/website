@@ -464,3 +464,41 @@ test('an animated WebP figure finds its .mp4 and poster as a GIF does, and a pos
   // demo-poster.mp4 "exists" in this stub, so it would match; the real tree has none.
   expect(e.blocks[1].src).toBe('/writing/s/demo-poster.webp');
 });
+
+// An unlisted draft is public at its own link and nowhere else.
+const UNLISTED = { ...DRAFT, slug: 'k3j9x2', title: 'Unlisted one', unlisted: true };
+
+test('an unlisted draft renders at /writing/<slug>, noindex, while /writing and the front page leave it out', () => {
+  window.history.pushState({}, '', '/writing/k3j9x2');
+  const { container, unmount } = render(<App essays={[UNLISTED]} />);
+  expect(container.querySelector('.wr-essay')).not.toBeNull();
+  expect(container.textContent).toContain('Unlisted one');
+  expect(container.querySelector('.wr-pager__link')).toBeNull();
+  expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  unmount();
+  ['/writing', '/'].forEach((url) => {
+    window.history.pushState({}, '', url);
+    const r = render(<App essays={[UNLISTED]} />);
+    expect(r.container.querySelector('.wr')).toBeNull();
+    expect(r.container.textContent).not.toContain('Unlisted one');
+    r.unmount();
+  });
+  window.history.pushState({}, '', '/writing');
+  const listed = render(<App essays={[LIVE, UNLISTED]} />);
+  expect(listed.container.textContent).toContain('Live one');
+  expect(listed.container.textContent).not.toContain('Unlisted one');
+  listed.unmount();
+  window.history.pushState({}, '', '/writing/live');
+  const live = render(<App essays={[LIVE, UNLISTED]} />);
+  expect(live.container.textContent).not.toContain('Unlisted one');
+});
+
+test('an unlisted essay needs the owner\'s recorded OK and must be a draft', () => {
+  const OK = 'approved_by: Ihsan\napproved_at: 2026-12-01';
+  expect(parseEssay(essay(`${FRONT}\ndraft: true\nunlisted: true\n${OK}`, 'Text.'), 't').problems).toEqual([]);
+  expect(parseEssay(essay(`${FRONT}\ndraft: true\nunlisted: true`, 'Text.'), 't').problems).toEqual([
+    'an unlisted essay has no approved_by',
+    'an unlisted essay has no approved_at',
+  ]);
+  expect(parseEssay(essay(`${FRONT}\ndraft: true\nunlisted: true\n${OK}`, 'Text.'), 't').essay.unlisted).toBe(true);
+});

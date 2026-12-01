@@ -4,6 +4,9 @@ date: 2026-11-30
 summary: How The Hive designs PCBs: its PCB flows, pillars, implementation and the streaming audio amp it brought up.
 standfirst: On The Hive for hardware: from brief to working board
 draft: true
+unlisted: true
+approved_by: Ihsan
+approved_at: 2026-12-01
 ---
 
 My current agent system, The Hive, has designed 60+ boards and two chips. Among the boards is a streaming audio amplifier which it designed and fully brought up and self-tested over WiFi. My background in HW, SI, and RF has positioned me to evaluate and steer the Hive’s approaches to complex PCB designs.
@@ -60,9 +63,9 @@ Workflows, preferences, etc, are stored in the communal knowledge base. The Hive
 
 ## [Streaming audio amp](https://github.com/Hive-RSI-Lab/hifi-lite) designed and brought up by The Hive
 
-![](image1.png)
+![The streaming audio amp board.](image1.png)
 
-![](image2.png)
+![The amp in its enclosure.](image2.png)
 
 The Hive:
 
