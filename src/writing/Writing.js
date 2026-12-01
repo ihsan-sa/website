@@ -169,13 +169,13 @@ function Block({ block, notes, seen }) {
   }
 }
 
-function Meta({ essay }) {
+function Meta({ essay, preview = true }) {
   return (
     <p className="wr-meta">
       <time dateTime={essay.date}>{essay.dateLabel}</time>
       <span className="wr-meta__sep"> · </span>
       {essay.readingMinutes} min read
-      {essay.draft && <span className="wr-meta__draft"> · {essay.unlisted ? 'Unlisted' : 'Draft'}</span>}
+      {essay.draft && (!essay.unlisted || preview) && <span className="wr-meta__draft"> · {essay.unlisted ? 'Unlisted' : 'Draft'}</span>}
     </p>
   );
 }
@@ -248,7 +248,7 @@ function Essay({ essay, older, newer, base, preview }) {
       <article>
         <header className="wr-head">
           <h1 className="wr-title">{essay.title}</h1>
-          <Meta essay={essay} />
+          <Meta essay={essay} preview={preview} />
           <p className="wr-standfirst">{essay.standfirst}</p>
         </header>
         {ESSAY_TRY[essay.slug] && (

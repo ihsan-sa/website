@@ -475,6 +475,8 @@ test('an unlisted draft renders at /writing/<slug>, noindex, while /writing and 
   expect(container.textContent).toContain('Unlisted one');
   expect(container.querySelector('.wr-pager__link')).toBeNull();
   expect(document.head.querySelector('meta[name="robots"]')).toHaveAttribute('content', 'noindex');
+  // Readers at the link see no Draft or Unlisted mark; the preview path shows Unlisted.
+  expect(container.querySelector('.wr-meta__draft')).toBeNull();
   unmount();
   ['/writing', '/'].forEach((url) => {
     window.history.pushState({}, '', url);
@@ -491,6 +493,10 @@ test('an unlisted draft renders at /writing/<slug>, noindex, while /writing and 
   window.history.pushState({}, '', '/writing/live');
   const live = render(<App essays={[LIVE, UNLISTED]} />);
   expect(live.container.textContent).not.toContain('Unlisted one');
+  live.unmount();
+  window.history.pushState({}, '', `${PREVIEW_PATH}/writing/k3j9x2`);
+  const preview = render(<App essays={[UNLISTED]} />);
+  expect(preview.container.querySelector('.wr-meta__draft')).toHaveTextContent('Unlisted');
 });
 
 test('an unlisted essay needs the owner\'s recorded OK and must be a draft', () => {
