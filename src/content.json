@@ -231,13 +231,13 @@
       "items": [
         {
           "title": "Ionic thruster",
-          "href": "https://docs.ihsan.cc/Projects/IonicThruster/overview/",
+          "href": "https://docs.ihsan.cc/projects/ionicthruster/overview/",
           "image": "/images/ionic.jpg",
           "result": "1.5 m/s of ionic wind and 40 mN of thrust."
         },
         {
           "title": "3.5 MHz GaN converter",
-          "href": "https://docs.ihsan.cc/Projects/GaN_DCDC_Converter/overview/",
+          "href": "https://docs.ihsan.cc/projects/gan_dcdc_converter/overview/",
           "image": "/images/dcdc3500KHz.png",
           "result": "10–50 V in, 20 V out."
         },
