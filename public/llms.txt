@@ -29,8 +29,8 @@ Contact: hi@ihsan.cc
 
 ## Hardware projects
 
-- [Ionic thruster](https://docs.ihsan.cc/Projects/IonicThruster/overview/): 1.5 m/s of ionic wind and 40 mN of thrust
-- [3.5 MHz GaN converter](https://docs.ihsan.cc/Projects/GaN_DCDC_Converter/overview/): 10-50 V in, 20 V out
+- [Ionic thruster](https://docs.ihsan.cc/projects/ionicthruster/overview/): 1.5 m/s of ionic wind and 40 mN of thrust
+- [3.5 MHz GaN converter](https://docs.ihsan.cc/projects/gan_dcdc_converter/overview/): 10-50 V in, 20 V out
 - [Lorentz E&M solver](https://docs.ihsan.cc/Projects/LorentzSolver/overview/): C++ that traces charged particles through electric and magnetic fields
 - [USB-C trigger board](https://docs.ihsan.cc/Projects/USB-CTriggerBoards/Rev1/overview/): 140 W USB-C Power Delivery on a 6-layer board
 - [All boards the agents designed](https://boards.ihsan.cc/)
